@@ -77,6 +77,21 @@ eventActions.forEach((action) => {
   });
 });
 
+// Enter opens the full Global Search page with the typed words.
+const openGlobalSearch = (query = '') => {
+  const value = query.trim();
+  location.href = value ? `search.html?q=${encodeURIComponent(value)}` : 'search.html';
+};
+
+searchInput.addEventListener('keydown', ({ key }) => {
+  if (key === 'Enter') openGlobalSearch(searchInput.value);
+});
+
+// On phones the header shows only a search icon.
+document
+  .querySelector('.topbar .icon-btn[aria-label="Search campus"]')
+  ?.addEventListener('click', () => openGlobalSearch());
+
 document.querySelector('.topbar').addEventListener('keydown', ({ key }) => {
   if (key === 'Escape') {
     searchInput.value = '';
