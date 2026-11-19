@@ -1,0 +1,86 @@
+import {
+  getEventById,
+  getRegistrationState,
+  loadRegistrations,
+  matchesSearch,
+  saveRegistrations,
+  toggleRegistration
+} from './campus-data.js';
+import { initMobileMenu, initTheme } from './shell.js';
+
+const searchInput = document.querySelector('#campus-search');
+const searchStatus = document.querySelector('#search-status');
+const eventActions = [...document.querySelectorAll('.event-action')];
+const searchableItems = [
+  ...document.querySelectorAll('.event'),
+  ...document.querySelectorAll('.ann')
+];
+
+let registrations = loadRegistrations();
+
+const setEventRegistration = (eventId, registered) => {
+  const action = eventActions.find(({ dataset }) => dataset.eventId === eventId);
+  if (!action) return;
+  const event = getEventById(eventId);
+
+  action.textContent = registered ? 'Registered' : 'Register';
+  action.classList.toggle('is-registered', registered);
+  action.setAttribute(
+    'aria-label',
+    `${registered ? 'Cancel registration for' : 'Register for'} ${event?.title ?? 'event'}`
+  );
+};
+
+const filterCampusUpdates = (query) => {
+  const visibleCount = searchableItems.reduce((count, item) => {
+    const visible = matchesSearch(item, query);
+    item.hidden = !visible;
+    return count + Number(visible);
+  }, 0);
+
+  searchStatus.textContent = query
+    ? `${visibleCount} campus update${visibleCount === 1 ? '' : 's'} match “${query}”.`
+    : 'Showing all campus updates. Sample data for design preview.';
+};
+
+initTheme();
+initMobileMenu();
+
+// Registrations are shared with the Events page through localStorage.
+eventActions.forEach(({ dataset }) => {
+  setEventRegistration(dataset.eventId, registrations.includes(dataset.eventId));
+});
+
+searchInput.addEventListener('input', ({ currentTarget }) => {
+  filterCampusUpdates(currentTarget.value);
+});
+
+eventActions.forEach((action) => {
+  action.addEventListener('click', () => {
+    const event = getEventById(action.dataset.eventId);
+    if (!event) return;
+
+    const { canToggle, status } = getRegistrationState(event, registrations);
+    if (!canToggle) {
+      searchStatus.textContent = `Registration for ${event.title} is ${status === 'full' ? 'full' : 'closed'}.`;
+      return;
+    }
+
+    registrations = toggleRegistration(registrations, event.id);
+    saveRegistrations(registrations);
+
+    const isRegistered = registrations.includes(event.id);
+    setEventRegistration(event.id, isRegistered);
+    searchStatus.textContent = isRegistered
+      ? `You are registered for ${event.title}.`
+      : `Registration cancelled for ${event.title}.`;
+  });
+});
+
+document.querySelector('.topbar').addEventListener('keydown', ({ key }) => {
+  if (key === 'Escape') {
+    searchInput.value = '';
+    filterCampusUpdates('');
+    searchInput.focus();
+  }
+});

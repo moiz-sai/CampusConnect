@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect – Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Figtree:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/events.css">
+</head>
+
+<body>
+  <div class="app">
+
+        <nav class="sidebar" aria-label="Main">
+      <div class="brand">
+        <div class="logo disp">CC</div>
+        <div class="brand-name disp">CampusConnect</div>
+      </div>
+      <a href="index.html" class="nav-link" title="Dashboard"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />
+        </svg><span>Dashboard</span></a>
+      <a href="#" class="nav-link" title="Campus Map"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg><span>Campus Map</span></a>
+      <a href="events.html" class="nav-link active" aria-current="page" title="Events"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+        </svg><span>Events</span></a>
+      <a href="#" class="nav-link" title="Search"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+        </svg><span>Search</span></a>
+      <a href="#" class="nav-link" title="Departments &amp; Faculty"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+        </svg><span>Departments &amp; Faculty</span></a>
+      <a href="#" class="nav-link" title="Clubs &amp; Societies"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4M5 4h12l-2 4 2 4H5" />
+        </svg><span>Clubs &amp; Societies</span></a>
+      <a href="#" class="nav-link" title="Campus Navigation"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6" />
+        </svg><span>Campus Navigation</span></a>
+    </nav>
+
+    <div class="content">
+            <header class="topbar">
+        <button type="button" class="icon-btn mobile-only" aria-label="Open menu"><svg class="icon" width="24"
+            height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+        <div class="logo logo-sm disp mobile-only">CC</div>
+        <div class="brand-name disp mobile-only grow">CampusConnect</div>
+        <label class="search"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+          </svg><input id="campus-search" type="search" aria-label="Search events"
+            placeholder="Search events, venues, organizers" autocomplete="off"></label>
+        <div class="spacer"></div>
+        <button type="button" class="icon-btn mobile-only" aria-label="Search events"><svg class="icon" width="22"
+            height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+          </svg></button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark theme"><svg
+            class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z" />
+          </svg><svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+          </svg></button>
+        <div class="user">
+          <div class="avatar">SS</div>
+          <div class="user-name">Sample Student</div>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <section class="welcome" aria-labelledby="page-title">
+          <h1 id="page-title" class="disp">Campus Events</h1>
+          <p class="muted">Discover what’s happening on campus</p>
+        </section>
+
+        <div class="events-layout">
+          <div class="events-main">
+
+            <!-- Featured events carousel -->
+            <section id="featured" class="featured" aria-roledescription="carousel" aria-labelledby="featured-heading">
+              <h2 id="featured-heading" class="visually-hidden">Featured events</h2>
+              <div id="featured-slide" class="featured-slide" aria-live="polite"></div>
+              <div class="featured-controls">
+                <div id="featured-dots" class="dots" role="group" aria-label="Choose a featured event"></div>
+                <div class="arrows">
+                  <button type="button" class="arrow" data-action="slide-prev" aria-label="Previous featured event"><svg
+                      class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15 6l-6 6 6 6" />
+                    </svg></button>
+                  <button type="button" class="arrow" data-action="slide-next" aria-label="Next featured event"><svg
+                      class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Search, category filters and event list -->
+            <section aria-labelledby="events-title">
+              <h2 id="events-title" class="visually-hidden">All events</h2>
+              <div class="toolbar">
+                <label class="event-search"><svg class="icon" width="20" height="20" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+                  </svg><input id="event-search" type="search" aria-label="Search events" placeholder="Search events"
+                    autocomplete="off"></label>
+                <div id="filters" class="filters" role="group" aria-label="Filter events by category"></div>
+              </div>
+              <div class="status-row">
+                <p id="events-status" class="muted small" role="status" aria-live="polite">Showing all events.</p>
+                <button type="button" id="clear-day" class="link" data-action="clear-day" hidden>Show all dates</button>
+              </div>
+              <div id="events-list" class="event-grid"></div>
+              <div id="events-empty" class="empty-state" hidden>
+                <h3 class="disp">No events found</h3>
+                <p class="muted">Try a different word, category or date.</p>
+                <button type="button" class="btn btn-outline" data-action="clear-filters">Clear filters</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="events-side" aria-label="Calendar and registered events">
+            <section class="calendar" aria-labelledby="calendar-title">
+              <h2 id="calendar-title" class="disp section-title">Event Calendar</h2>
+              <div class="cal-head">
+                <button type="button" class="icon-btn" data-action="cal-step" data-step="-1"
+                  aria-label="Previous month"><svg class="icon" width="20" height="20" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg></button>
+                <p id="cal-month" class="cal-month disp" aria-live="polite"></p>
+                <button type="button" class="icon-btn" data-action="cal-step" data-step="1" aria-label="Next month"><svg
+                    class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg></button>
+              </div>
+              <div id="cal-body"></div>
+            </section>
+
+            <section class="my-campus my-events" aria-labelledby="myevents-title">
+              <h2 id="myevents-title" class="disp section-title">My Events</h2>
+              <div id="my-events"></div>
+            </section>
+          </aside>
+        </div>
+
+        <p class="muted tiny">Sample data for design preview. Events, venues, organizers and seat counts are placeholders,
+          not real IBA Sukkur information. Registrations are saved in this browser only.</p>
+      </main>
+    </div>
+
+        <nav class="tabbar" aria-label="Main (mobile)">
+      <a href="index.html" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />
+        </svg><span>Home</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg><span>Map</span></a>
+      <a href="events.html" class="tab active" aria-current="page"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+        </svg><span>Events</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+        </svg><span>Search</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h.01M12 12h.01M19 12h.01" />
+        </svg><span>More</span></a>
+    </nav>
+  </div>
+
+  <!-- Event details -->
+  <dialog id="event-dialog" class="event-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div id="dialog-content"></div>
+      <p id="dialog-status" class="dialog-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/events.js"></script>
+</body>
+
+</html>

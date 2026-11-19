@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Figtree:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar (desktop: full, tablet: icon rail, mobile: hidden) -->
+    <nav class="sidebar" aria-label="Main">
+      <div class="brand">
+        <div class="logo disp">CC</div>
+        <div class="brand-name disp">CampusConnect</div>
+      </div>
+      <a href="index.html" class="nav-link active" aria-current="page" title="Dashboard"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />
+        </svg><span>Dashboard</span></a>
+      <a href="#" class="nav-link" title="Campus Map"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg><span>Campus Map</span></a>
+      <a href="events.html" class="nav-link" title="Events"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+        </svg><span>Events</span></a>
+      <a href="#" class="nav-link" title="Search"><svg class="icon" width="21" height="21" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+        </svg><span>Search</span></a>
+      <a href="#" class="nav-link" title="Departments &amp; Faculty"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+        </svg><span>Departments &amp; Faculty</span></a>
+      <a href="#" class="nav-link" title="Clubs &amp; Societies"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4M5 4h12l-2 4 2 4H5" />
+        </svg><span>Clubs &amp; Societies</span></a>
+      <a href="#" class="nav-link" title="Campus Navigation"><svg class="icon" width="21" height="21"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6" />
+        </svg><span>Campus Navigation</span></a>
+    </nav>
+
+    <div class="content">
+      <header class="topbar">
+        <button type="button" class="icon-btn mobile-only" aria-label="Open menu"><svg class="icon" width="24"
+            height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+        <div class="logo logo-sm disp mobile-only">CC</div>
+        <div class="brand-name disp mobile-only grow">CampusConnect</div>
+        <label class="search"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+          </svg><input id="campus-search" type="search" aria-label="Search campus"
+            placeholder="Search buildings, events, faculty, clubs" autocomplete="off"></label>
+        <div class="spacer"></div>
+        <button type="button" class="icon-btn mobile-only" aria-label="Search campus"><svg class="icon" width="22"
+            height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+          </svg></button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark theme"><svg
+            class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z" />
+          </svg><svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+          </svg></button>
+        <div class="user">
+          <div class="avatar">SS</div>
+          <div class="user-name">Sample Student</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <h1 id="welcome-title" class="disp">Good evening, Sample Student</h1>
+          <p class="muted">Monday, 9 November 2026</p>
+        </section>
+
+        <div class="hero-grid">
+          <section class="next-up" aria-labelledby="next-title">
+            <div class="row-between">
+              <div class="eyebrow"><span class="dot"></span>Next up</div>
+              <span class="pill"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>Registered</span>
+            </div>
+            <div>
+              <h2 id="next-title" class="disp">Intro to Machine Learning Workshop</h2>
+              <div class="next-meta">
+                <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2" />
+                  </svg>Thu, 12 Nov, 10:00 AM</span>
+                <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z" />
+                  </svg>Seminar Hall (sample)</span>
+              </div>
+            </div>
+            <div class="countdown">
+              <div class="countdown-label">Starts in</div>
+              <div class="countdown-value disp">2 days 15 hours</div>
+            </div>
+            <div class="btn-row">
+              <a href="#events-title" class="btn btn-accent">View details</a>
+              <a href="#" class="btn btn-ghost">Show on map</a>
+            </div>
+          </section>
+
+          <aside class="my-campus" aria-labelledby="mycampus-title">
+            <h2 id="mycampus-title" class="disp section-title">My Campus</h2>
+            <div class="progress-block">
+              <div class="row-between small"><span>Events on your list</span><strong>2 of 4</strong></div>
+              <div class="progress">
+                <div class="progress-bar" style="width:50%"></div>
+              </div>
+            </div>
+            <div class="my-cols">
+              <div>
+                <h3 class="sub-title">Registered events</h3>
+                <a href="#" class="mini-event">
+                  <div class="date-sm">
+                    <div class="disp day">12</div>
+                    <div class="mon">Nov</div>
+                  </div>
+                  <div class="grow">
+                    <div class="mini-title">ML Workshop</div>
+                    <div class="muted small">Thu, 10:00 AM</div>
+                  </div>
+                </a>
+                <a href="#" class="mini-event">
+                  <div class="date-sm">
+                    <div class="disp day">20</div>
+                    <div class="mon">Nov</div>
+                  </div>
+                  <div class="grow">
+                    <div class="mini-title">Quiz Competition</div>
+                    <div class="muted small">Fri, 11:00 AM</div>
+                  </div>
+                </a>
+              </div>
+              <div>
+                <h3 class="sub-title">Joined clubs</h3>
+                <div class="clubs">
+                  <a href="#" class="club"><span class="club-init">CC</span>Coding Club</a>
+                  <a href="#" class="club"><span class="club-init">DS</span>Debating Society</a>
+                </div>
+              </div>
+            </div>
+            <div class="my-links">
+              <a href="#" class="link">My events</a>
+              <a href="#" class="link">My clubs</a>
+            </div>
+          </aside>
+        </div>
+
+        <section aria-labelledby="quick-title">
+          <h2 id="quick-title" class="label-title">Quick access</h2>
+          <div class="chips">
+            <a href="#" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+              </svg><span>Campus Map</span></a>
+            <a href="events.html" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+              </svg><span>Events</span></a>
+            <a href="#" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 010 6.5M18 14c2 .6 3.5 2.5 3.5 6" />
+              </svg><span>Faculty</span></a>
+            <a href="#" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 21V4M5 4h12l-2 4 2 4H5" />
+              </svg><span>Clubs</span></a>
+            <a href="#" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+              </svg><span>Departments</span></a>
+            <a href="#" class="chip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6" />
+              </svg><span>Navigation</span></a>
+          </div>
+        </section>
+
+        <div class="lists-grid">
+          <section class="card-m" aria-labelledby="events-title">
+            <div class="row-between list-head">
+              <h2 id="events-title" class="disp section-title">Coming up</h2>
+              <a href="events.html" class="link">View all events</a>
+            </div>
+            <article class="event">
+              <div class="date-lg">
+                <div class="disp day">16</div>
+                <div class="mon">Nov</div>
+              </div>
+              <div class="grow">
+                <h3 class="event-title">Career Guidance Seminar</h3>
+                <div class="muted event-meta">Mon, 2:00 PM, Main Auditorium (sample)</div>
+                <div class="tags"><span class="tag">Seminar</span><span class="muted">in 7 days</span></div>
+              </div>
+              <button type="button" class="btn btn-outline event-action"
+                data-event-id="career-seminar">Register</button>
+            </article>
+            <article class="event">
+              <div class="date-lg">
+                <div class="disp day">20</div>
+                <div class="mon">Nov</div>
+              </div>
+              <div class="grow">
+                <h3 class="event-title">Inter-Department Quiz Competition</h3>
+                <div class="muted event-meta">Fri, 11:00 AM, Lecture Hall 2 (sample)</div>
+                <div class="tags"><span class="tag">Competition</span><span class="muted">in 11 days</span><span
+                    class="registered"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>Registered</span></div>
+              </div>
+              <button type="button" class="btn btn-outline event-action"
+                data-event-id="quiz-competition">Registered</button>
+            </article>
+            <article class="event">
+              <div class="date-lg">
+                <div class="disp day">25</div>
+                <div class="mon">Nov</div>
+              </div>
+              <div class="grow">
+                <h3 class="event-title">Cultural Evening</h3>
+                <div class="muted event-meta">Wed, 6:00 PM, Open Courtyard (sample)</div>
+                <div class="tags"><span class="tag">Social</span><span class="muted">in 16 days</span></div>
+              </div>
+              <button type="button" class="btn btn-outline event-action"
+                data-event-id="cultural-evening">Register</button>
+            </article>
+          </section>
+
+          <section class="card-m" aria-labelledby="ann-title">
+            <div class="row-between list-head">
+              <h2 id="ann-title" class="disp section-title">Announcements</h2>
+              <a href="#" class="link">View all</a>
+            </div>
+            <article class="ann searchable">
+              <div class="ann-head">
+                <h3 class="ann-title">Mid-term exam schedule published</h3><time class="muted small">8 Nov</time>
+              </div>
+              <p>The mid-term timetable is now available. Check your department notice board and confirm your exam
+                slots.</p>
+            </article>
+            <article class="ann searchable">
+              <div class="ann-head">
+                <h3 class="ann-title">Library extended hours</h3><time class="muted small">6 Nov</time>
+              </div>
+              <p>The library stays open until 10:00 PM during the exam period. Bring your student card.</p>
+            </article>
+            <article class="ann searchable">
+              <div class="ann-head">
+                <h3 class="ann-title">Club registrations are open</h3><time class="muted small">4 Nov</time>
+              </div>
+              <p>New members can join clubs and societies for the semester. Browse the Clubs section to find one.</p>
+            </article>
+          </section>
+        </div>
+
+        <section class="glance" aria-labelledby="glance-title">
+          <h2 id="glance-title" class="label-title">Campus at a glance</h2>
+          <div class="stats">
+            <a href="#" class="stat"><span class="stat-icon"><svg class="icon" width="22" height="22"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" />
+                </svg></span><span class="disp stat-n">12</span><span class="muted stat-label">Buildings</span></a>
+            <a href="#" class="stat"><span class="stat-icon"><svg class="icon" width="22" height="22"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+                </svg></span><span class="disp stat-n">6</span><span class="muted stat-label">Departments</span></a>
+            <a href="#" class="stat"><span class="stat-icon"><svg class="icon" width="22" height="22"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 010 6.5M18 14c2 .6 3.5 2.5 3.5 6" />
+                </svg></span><span class="disp stat-n">48</span><span class="muted stat-label">Faculty</span></a>
+            <a href="#" class="stat"><span class="stat-icon"><svg class="icon" width="22" height="22"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+                </svg></span><span class="disp stat-n">4</span><span class="muted stat-label">Upcoming events</span></a>
+            <a href="#" class="stat"><span class="stat-icon"><svg class="icon" width="22" height="22"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 21V4M5 4h12l-2 4 2 4H5" />
+                </svg></span><span class="disp stat-n">10</span><span class="muted stat-label">Clubs</span></a>
+          </div>
+        </section>
+
+        <p id="search-status" class="muted tiny" role="status" aria-live="polite">Showing all campus updates. Sample
+          data for design preview.</p>
+      </main>
+    </div>
+
+    <!-- Bottom tab bar (mobile only) -->
+    <nav class="tabbar" aria-label="Main (mobile)">
+      <a href="index.html" class="tab active" aria-current="page"><svg class="icon" width="24" height="24" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />
+        </svg><span>Home</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg><span>Map</span></a>
+      <a href="events.html" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+        </svg><span>Events</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4" />
+        </svg><span>Search</span></a>
+      <a href="#" class="tab"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h.01M12 12h.01M19 12h.01" />
+        </svg><span>More</span></a>
+    </nav>
+  </div>
+  <script type="module" src="js/script.js"></script>
+</body>
+
+</html>
