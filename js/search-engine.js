@@ -23,7 +23,8 @@ import {
   getBuildingForLocation,
   getDepartmentById,
   getDepartmentsInBuilding,
-  getFacultyInDepartment
+  getFacultyInDepartment,
+  getMemberCount
 } from './directory-data.js';
 
 /* Display order of the categories and their labels. */
@@ -104,14 +105,14 @@ const facultyRecord = (member) => {
   };
 };
 
-const clubRecord = (club) => ({
+const clubRecord = (club, joinedIds) => ({
   key: `club:${club.id}`,
   type: 'club',
   id: club.id,
   title: club.name,
-  subtitle: `${club.category} · ${club.members} members`,
+  subtitle: `${club.tagLabel ?? club.category} · ${getMemberCount(club, joinedIds)} members`,
   meta: club.description,
-  text: join(club.category, club.description, club.objectives),
+  text: join(club.category, club.tagLabel, club.tagline, club.description, club.objectives),
   url: null
 });
 
@@ -120,13 +121,14 @@ export const buildSearchIndex = ({
   buildingList = buildings,
   departmentList = departments,
   facultyList = faculty,
-  clubList = clubs
+  clubList = clubs,
+  joinedIds = [] // clubs the student has joined, so member counts match the Clubs page
 } = {}) => [
   ...sortEvents(events).map(eventRecord),
   ...buildingList.map(buildingRecord),
   ...departmentList.map(departmentRecord),
   ...facultyList.map(facultyRecord),
-  ...clubList.map(clubRecord)
+  ...clubList.map((club) => clubRecord(club, joinedIds))
 ];
 
 /* ---------- Matching and scoring ---------- */

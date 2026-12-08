@@ -1,8 +1,8 @@
 /* =========================================================
    CampusConnect – campus directory sample data
    Buildings (with floors and rooms), departments, faculty and
-   clubs, linked to each other by ID. Global Search uses it now;
-   the Campus Map, Departments & Faculty and Clubs modules will
+   clubs, linked to each other by ID. Global Search, Departments &
+   Faculty and Clubs & Societies use it now; the Campus Map will
    reuse the same records.
 
    Every name, room, programme, office hour and e-mail below is
@@ -12,7 +12,8 @@
 
 import { campusEvents } from './campus-data.js';
 
-export const CLUB_CATEGORIES = ['Technical', 'Sports', 'Literary', 'Cultural', 'Other'];
+/* Filter pills on the Clubs page, in display order. */
+export const CLUB_CATEGORIES = ['Technology', 'Sports', 'Arts', 'Cultural', 'Academic', 'Social Impact'];
 
 /* Room ids match the locationId values used by events in campus-data.js,
    so an event can be traced to the building it takes place in. */
@@ -320,106 +321,184 @@ export const faculty = [
   }
 ];
 
-/* A club's events are the events whose organizer matches the club name. */
+/* A club's events are the events whose organizer matches the club name.
+   - category: one of CLUB_CATEGORIES (the filter pills on the Clubs page);
+     tagLabel is an optional friendlier label shown on the card instead.
+   - featured clubs are highlighted at the top of the Clubs page.
+   - advisorId points at a faculty record, buildingId at where the club meets.
+   - members is the sample number of members WITHOUT the demo student;
+     see getMemberCount. memberNames are SAMPLE students for the member list.
+   - icon picks the artwork; image can hold a photo path (none yet). */
 export const clubs = [
   {
     id: 'coding-club',
     name: 'Coding Club',
-    category: 'Technical',
+    category: 'Technology',
+    tagline: 'Code. Build. Innovate together.',
     description: 'Weekly coding sessions, programming contests and help for students learning to code.',
     objectives: ['Run weekly practice sessions', 'Prepare teams for programming contests'],
     members: 64,
+    featured: true,
+    icon: 'code',
+    image: null,
     buildingId: 'academic-block-1',
+    advisorId: 'bilal-ahmed',
+    president: 'Hira Memon',
+    memberNames: ['Ali Raza', 'Danish Soomro', 'Maryam Khoso', 'Zain Abbasi', 'Sara Jatoi'],
     announcements: ['Practice contest every Friday in the Computer Lab (sample).']
   },
   {
     id: 'ai-club',
     name: 'AI Club',
-    category: 'Technical',
+    category: 'Technology',
+    tagline: 'Explore the world of AI.',
     description: 'Workshops and study groups on artificial intelligence and machine learning.',
     objectives: ['Teach AI basics to all students', 'Build small AI projects together'],
     members: 48,
+    featured: false,
+    icon: 'chip',
+    image: null,
     buildingId: 'academic-block-1',
+    advisorId: 'ayesha-khan',
+    president: 'Hassan Mirani',
+    memberNames: ['Areeba Qazi', 'Owais Bhutto', 'Mehwish Channa', 'Talha Lashari', 'Iqra Pathan'],
     announcements: ['New study group on neural networks starts next week (sample).']
   },
   {
     id: 'tech-club',
     name: 'IBA Tech Club',
-    category: 'Technical',
+    category: 'Technology',
+    tagline: 'Where students meet technology.',
     description: 'Organises tech talks, hackathons and the annual tech summit.',
     objectives: ['Connect students with industry', 'Host the annual tech summit'],
     members: 90,
+    featured: false,
+    icon: 'bolt',
+    image: null,
     buildingId: 'student-center',
+    advisorId: 'sana-memon',
+    president: 'Faizan Dahar',
+    memberNames: ['Noor Ujjan', 'Saad Kalhoro', 'Anum Siyal', 'Bilawal Rind', 'Komal Solangi'],
     announcements: ['Volunteers needed for the Tech Innovation Summit (sample).']
   },
   {
     id: 'debating-society',
     name: 'Debating Society',
-    category: 'Literary',
+    category: 'Academic',
+    tagline: 'Speak up. Think sharp.',
     description: 'Parliamentary-style debates, public speaking practice and inter-university competitions.',
     objectives: ['Build confident public speakers', 'Compete in national debates'],
     members: 37,
+    featured: false,
+    icon: 'speech',
+    image: null,
     buildingId: 'student-center',
+    advisorId: 'hamza-baloch',
+    president: 'Adeel Chandio',
+    memberNames: ['Fatima Shaikh', 'Hira Memon', 'Zain Abbasi', 'Iqra Pathan', 'Owais Bhutto'],
     announcements: ['Trials for the debating team this Thursday (sample).']
   },
   {
     id: 'quiz-society',
     name: 'Quiz Society',
-    category: 'Literary',
+    category: 'Academic',
+    tagline: 'Test your knowledge.',
     description: 'General knowledge quizzes and the inter-department quiz competition.',
     objectives: ['Encourage general reading', 'Run the inter-department quiz'],
     members: 29,
+    featured: false,
+    icon: 'quiz',
+    image: null,
     buildingId: 'student-center',
+    advisorId: 'farah-soomro',
+    president: 'Maryam Khoso',
+    memberNames: ['Ali Raza', 'Komal Solangi', 'Saad Kalhoro', 'Sara Jatoi', 'Talha Lashari'],
     announcements: ['Team registration for the quiz competition is open (sample).']
   },
   {
     id: 'sports-society',
     name: 'Sports Society',
     category: 'Sports',
+    tagline: 'Play. Compete. Belong.',
     description: 'Cricket, football, badminton and the annual sports gala.',
     objectives: ['Organise inter-department matches', 'Run the annual sports gala'],
     members: 120,
+    featured: false,
+    icon: 'ball',
+    image: null,
     buildingId: 'sports-complex',
+    advisorId: 'usman-pathan',
+    president: 'Bilawal Rind',
+    memberNames: ['Danish Soomro', 'Hassan Mirani', 'Faizan Dahar', 'Adeel Chandio', 'Noor Ujjan'],
     announcements: ['Cricket trials on Saturday morning (sample).']
   },
   {
     id: 'art-society',
     name: 'Art Society',
-    category: 'Cultural',
+    category: 'Arts',
+    tagline: 'Create. Express. Inspire.',
     description: 'Drawing, painting and design workshops, plus posters for campus events.',
     objectives: ['Teach design basics', 'Decorate campus for events'],
     members: 33,
+    featured: false,
+    icon: 'palette',
+    image: null,
     buildingId: 'academic-block-2',
+    advisorId: 'zainab-siddiqui',
+    president: 'Anum Siyal',
+    memberNames: ['Mehwish Channa', 'Areeba Qazi', 'Fatima Shaikh', 'Komal Solangi', 'Zain Abbasi'],
     announcements: ['Poster design workshop seats are full (sample).']
   },
   {
     id: 'cultural-club',
     name: 'Cultural Club',
     category: 'Cultural',
+    tagline: 'Celebrate every culture.',
     description: 'Music nights, cultural evenings and celebrations of the campus community.',
     objectives: ['Celebrate cultures on campus', 'Give student performers a stage'],
     members: 85,
+    featured: false,
+    icon: 'music',
+    image: null,
     buildingId: 'student-center',
+    advisorId: 'nadia-qureshi',
+    president: 'Iqra Pathan',
+    memberNames: ['Sara Jatoi', 'Noor Ujjan', 'Talha Lashari', 'Hira Memon', 'Saad Kalhoro'],
     announcements: ['Auditions for Music Night performers (sample).']
   },
   {
     id: 'photography-club',
     name: 'Photography Club',
-    category: 'Cultural',
+    category: 'Arts',
+    tagLabel: 'Arts & Media',
+    tagline: 'Capture moments, share stories.',
     description: 'Photo walks, editing sessions and coverage of campus events.',
     objectives: ['Teach photography basics', 'Document campus life'],
     members: 41,
+    featured: true,
+    icon: 'camera',
+    image: null,
     buildingId: 'education-block',
+    advisorId: 'asad-mirza',
+    president: 'Owais Bhutto',
+    memberNames: ['Anum Siyal', 'Ali Raza', 'Maryam Khoso', 'Faizan Dahar', 'Fatima Shaikh'],
     announcements: ['Photo walk around campus on Sunday (sample).']
   },
   {
     id: 'health-society',
     name: 'Health Society',
-    category: 'Other',
+    category: 'Social Impact',
+    tagline: 'Serve. Support. Stay well.',
     description: 'Health awareness sessions, first-aid training and the blood donation drive.',
     objectives: ['Promote student health', 'Run the blood donation drive'],
     members: 52,
+    featured: false,
+    icon: 'heart',
+    image: null,
     buildingId: 'student-center',
+    advisorId: 'rabia-jatoi',
+    president: 'Mehwish Channa',
+    memberNames: ['Danish Soomro', 'Hassan Mirani', 'Areeba Qazi', 'Adeel Chandio', 'Bilawal Rind'],
     announcements: ['Volunteers needed for the blood drive (sample).']
   }
 ];
@@ -449,5 +528,11 @@ export const getEventsInBuilding = (buildingId, events = campusEvents) =>
   events.filter((event) => getBuildingForLocation(event.locationId)?.id === buildingId);
 
 export const getClubEvents = (club, events = campusEvents) => events.filter((event) => event.organizer === club.name);
+
+/* Events name their organizer as text, so this finds the club that runs an event (or undefined for offices). */
+export const getClubByName = (name) => clubs.find((club) => club.name === name);
+
+/* Members shown for a club: the sample members plus the demo student when they have joined it. */
+export const getMemberCount = (club, joinedIds = []) => club.members + (joinedIds.includes(club.id) ? 1 : 0);
 
 export const floorName = (floor) => (floor === 0 ? 'Ground floor' : `Floor ${floor}`);

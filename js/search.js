@@ -24,7 +24,8 @@ import {
   getEventsInBuilding,
   getFacultyById,
   getFacultyInBuilding,
-  getFacultyInDepartment
+  getFacultyInDepartment,
+  getMemberCount
 } from './directory-data.js';
 import {
   SEARCH_TYPES,
@@ -40,6 +41,7 @@ import {
   saveRecent,
   searchRecords
 } from './search-engine.js';
+import { loadJoined } from './clubs-logic.js';
 import { initMobileMenu, initTheme } from './shell.js';
 
 /* ---------- DOM references ---------- */
@@ -85,7 +87,8 @@ const SUGGESTIONS = ['Computer Science', 'Library', 'Workshop', 'Sports', 'Dr.',
 
 /* ---------- State ---------- */
 
-const index = buildSearchIndex();
+const joinedClubs = loadJoined();
+const index = buildSearchIndex({ joinedIds: joinedClubs });
 const totals = countByType(index);
 const validTypes = ['all', ...SEARCH_TYPES.map(({ id }) => id)];
 
@@ -400,12 +403,13 @@ const DETAILS = {
         <p class="dialog-desc">${escapeHtml(club.description)}</p>
         <dl class="detail-list">
           <dt>Category</dt><dd>${escapeHtml(club.category)}</dd>
-          <dt>Members</dt><dd>${club.members}</dd>
+          <dt>Members</dt><dd>${getMemberCount(club, joinedClubs)}</dd>
         </dl>
         ${section('Objectives', `<ul class="plain-list">${club.objectives.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`)}
         ${section('Announcements', `<ul class="plain-list">${club.announcements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`)}
         ${section('Club events', list(events, eventLink))}
-        ${section('Meets at', building ? list([building], (item) => buildingButton(item)) : '')}`
+        ${section('Meets at', building ? list([building], (item) => buildingButton(item)) : '')}
+        <div class="dialog-actions"><a class="btn btn-primary" href="clubs.html?club=${encodeURIComponent(club.id)}">Open in Clubs &amp; Societies</a></div>`
     };
   }
 };

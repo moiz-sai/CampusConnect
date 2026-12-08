@@ -1,4 +1,5 @@
 import {
+  escapeHtml,
   getEventById,
   getRegistrationState,
   loadRegistrations,
@@ -6,6 +7,7 @@ import {
   saveRegistrations,
   toggleRegistration
 } from './campus-data.js';
+import { clubInitials, getJoinedClubs, loadJoined } from './clubs-logic.js';
 import { initMobileMenu, initTheme } from './shell.js';
 
 const searchInput = document.querySelector('#campus-search');
@@ -43,8 +45,24 @@ const filterCampusUpdates = (query) => {
     : 'Showing all campus updates. Sample data for design preview.';
 };
 
+/* "Joined clubs" shows the memberships saved by the Clubs page. */
+const renderJoinedClubs = () => {
+  const container = document.querySelector('#joined-clubs');
+  if (!container) return;
+  const joined = getJoinedClubs(loadJoined());
+  container.innerHTML = joined.length
+    ? joined
+        .map(
+          (club) =>
+            `<a href="clubs.html?club=${encodeURIComponent(club.id)}" class="club"><span class="club-init">${escapeHtml(clubInitials(club))}</span>${escapeHtml(club.name)}</a>`
+        )
+        .join('')
+    : '<p class="muted small">You haven’t joined any clubs yet. <a href="clubs.html" class="link">Browse clubs</a></p>';
+};
+
 initTheme();
 initMobileMenu();
+renderJoinedClubs();
 
 // Registrations are shared with the Events page through localStorage.
 eventActions.forEach(({ dataset }) => {

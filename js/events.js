@@ -21,6 +21,7 @@ import {
   sortEvents,
   toggleRegistration
 } from './campus-data.js';
+import { getClubByName } from './directory-data.js';
 import { initMobileMenu, initTheme } from './shell.js';
 
 /* ---------- DOM references ---------- */
@@ -349,6 +350,14 @@ const renderMyEvents = () => {
 
 /* ---------- Details dialog ---------- */
 
+/* Student clubs link to their page in Clubs & Societies; offices are plain text. */
+const organizerMarkup = (name) => {
+  const club = getClubByName(name);
+  return club
+    ? `<a class="link" href="clubs.html?club=${encodeURIComponent(club.id)}">${escapeHtml(name)}</a>`
+    : escapeHtml(name);
+};
+
 const renderDialog = () => {
   const event = getEventById(state.openId);
   if (!event) return;
@@ -375,7 +384,7 @@ const renderDialog = () => {
       <dt>Date</dt><dd>${formatEventWeekday(event, 'long')}, ${formatEventDate(event)}</dd>
       <dt>Time</dt><dd>${formatEventTime(event)}</dd>
       <dt>Venue</dt><dd>${escapeHtml(event.venue)}</dd>
-      <dt>Organizer</dt><dd>${escapeHtml(event.organizer)}</dd>
+      <dt>Organizer</dt><dd>${organizerMarkup(event.organizer)}</dd>
     </dl>
     <div class="seat-block">
       <div class="row-between small"><span>Available seats</span><strong>${seatsLeft} of ${event.capacity}</strong></div>

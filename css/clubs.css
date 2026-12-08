@@ -1,0 +1,293 @@
+/* ===== CampusConnect – Clubs & Societies (Module 6) =====
+   Loaded after style.css, events.css and departments.css; reuses their variables,
+   buttons, tags, filter pills, side cards, bookmark button, dialog and list styles. */
+
+button.card-link,
+button.clear-x { cursor: pointer; }
+
+.side-link { display: inline-flex; flex: none; align-items: center; gap: 4px; text-decoration: none; white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+.club-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 24px;
+  align-items: start;
+}
+.club-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.club-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+#my-clubs { scroll-margin-top: 16px; }
+
+/* ---------- Search and filters ---------- */
+.club-toolbar { display: flex; flex-direction: column; gap: 14px; }
+
+.club-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.club-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+}
+.club-search input::-webkit-search-cancel-button { display: none; }
+.club-search:focus-within { border-color: var(--primary); }
+
+.clear-x {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.clear-x:hover { background: var(--surface-soft); color: var(--text); }
+
+/* ---------- Section headings ---------- */
+.club-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.club-h { display: flex; align-items: center; gap: 8px; font-size: 22px; line-height: 1.2; font-weight: 700; }
+.club-h .icon { color: var(--primary); fill: currentColor; stroke-width: 1.5; }
+
+/* "View All" next to the section headings is for tablet and phone, as in the mockups. */
+.link-more { display: none; align-items: center; gap: 4px; text-decoration: none; }
+
+/* ---------- Artwork (category colour + icon, or a photo when a club has one) ---------- */
+.club-media { position: relative; }
+.club-art {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--art-a), var(--art-b));
+}
+.club-art[data-cat="Technology"] { --art-a: #17796E; --art-b: #0B4A43; }
+.club-art[data-cat="Sports"] { --art-a: #3C8F4F; --art-b: #1E5E32; }
+.club-art[data-cat="Arts"] { --art-a: #D9941A; --art-b: #A5620A; }
+.club-art[data-cat="Cultural"] { --art-a: #C9603F; --art-b: #8F3A22; }
+.club-art[data-cat="Academic"] { --art-a: #3E7C86; --art-b: #24505A; }
+.club-art[data-cat="Social Impact"] { --art-a: #6F9A3B; --art-b: #46691F; }
+
+.club-media > .club-art { position: absolute; inset: 0; }
+.club-art::before,
+.club-art::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.club-art::before { width: 150%; aspect-ratio: 1; left: -60%; top: -95%; }
+.club-art::after { width: 75%; aspect-ratio: 1; right: -22%; bottom: -50%; }
+.art-icon { position: relative; z-index: 1; stroke-width: 1.35; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22)); }
+.art-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+
+.club-art.tile { width: 52px; height: 52px; flex: none; border-radius: 12px; }
+.club-art.tile::before,
+.club-art.tile::after { display: none; }
+.club-art.tile .icon { stroke-width: 1.6; }
+
+/* ---------- Shared card pieces ---------- */
+.club-tagline { font-size: 14px; color: var(--text-2); }
+.member-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0; font-size: 13px; color: var(--muted); }
+.member-line > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.member-line .registered { font-size: 13px; }
+
+/* The whole card is clickable through the title / "Explore Club" button (a stretched hit area). */
+.card-link::after { content: ''; position: absolute; inset: 0; }
+.feat-title .card-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.feat-card:hover,
+.club-card:hover { border-color: var(--primary); }
+.feat-card:focus-within,
+.club-card:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.card-link:focus-visible { outline: none; }
+.feat-title .card-link:focus-visible { text-decoration: underline; }
+
+.art-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #D5ECE2;
+  color: #0B4A43;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Join button: on artwork it gets its own background; on the featured card it stays plain. */
+.club-media .bookmark {
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.club-media .bookmark:hover { background: var(--surface-soft); }
+.club-media .bookmark[aria-pressed="true"] { color: var(--primary); }
+.feat-card .bookmark { z-index: 3; }
+
+/* ---------- Featured clubs ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.feat-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  min-height: 150px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.feat-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; min-width: 0; }
+.feat-tag { max-width: calc(100% - 44px); }
+.feat-title { font-size: 21px; line-height: 1.15; font-weight: 700; letter-spacing: -0.2px; }
+.feat-foot { width: 100%; margin-top: auto; padding-top: 6px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.go-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 999px;
+  background: #0F5C54;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.feat-card:hover .go-btn { background: var(--accent); color: #12201D; }
+
+/* ---------- All clubs ---------- */
+.club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; }
+
+.club-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.club-card .club-media { height: 104px; flex: none; }
+.club-card-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px; min-width: 0; }
+.club-name { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.club-card-body .btn { width: 100%; margin-top: auto; }
+.club-card-body .member-line { margin-bottom: 6px; }
+
+/* ---------- Side column ---------- */
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.side-head .side-title { margin: 0; min-width: 0; font-size: 16px; }
+.club-side .side-card { padding: 18px; }
+
+.my-list { list-style: none; margin: 0; padding: 0; }
+.my-list li + li { border-top: 1px solid var(--border); }
+.my-list .quick-item { padding: 10px 4px; }
+.my-list .quick-item:hover .club-art.tile { filter: brightness(1.08); }
+.more-note { margin-top: 8px; }
+.empty-note { display: flex; flex-direction: column; gap: 2px; }
+
+.cev {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-radius: 10px;
+  color: var(--text);
+}
+.cev:hover { background: var(--surface-soft); }
+.cev-date {
+  width: 52px;
+  flex: none;
+  padding: 7px 0 6px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  text-align: center;
+  line-height: 1;
+}
+.cev-date .mon { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--primary-dark); }
+.cev-date .day { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; color: var(--text); }
+.cev:hover .cev-date,
+.person:hover .cev-date { background: var(--surface); }
+.cev-tag { margin-top: 4px; font-size: 12px; }
+
+/* ---------- Detail dialog ---------- */
+.dialog-art { height: 92px; border-radius: 14px; overflow: hidden; flex: none; }
+.dialog-head .registered { font-size: 13px; }
+
+.member-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.member-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.member-chip .avatar-circle { width: 36px; height: 36px; font-size: 13px; }
+.member-chip.is-you { border-color: var(--primary); background: var(--surface-soft); }
+.person .registered { font-size: 13px; }
+
+/* =========================================================
+   Tablet (≤ 1024px): one column, "My Clubs" and "Upcoming Club
+   Events" side by side under the lists, "View All" links shown
+   ========================================================= */
+@media (max-width: 1024px) {
+  .club-layout { grid-template-columns: minmax(0, 1fr); }
+  .club-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .link-more { display: inline-flex; }
+}
+
+/* =========================================================
+   Mobile (≤ 640px): one featured club, two-column grid
+   ========================================================= */
+@media (max-width: 640px) {
+  .club-main { gap: 20px; }
+  .club-h { font-size: 20px; }
+  .feat-s { display: none; }
+
+  .feat-grid { grid-template-columns: minmax(0, 1fr); }
+  .feat-card:nth-child(n + 2) { display: none; }
+  .feat-card { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); min-height: 140px; }
+  .feat-body { padding: 14px; }
+  .feat-title { font-size: 19px; }
+
+  .club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .club-card .club-media { height: 88px; }
+  .club-card-body { padding: 12px; }
+  .art-tag { left: 8px; bottom: 8px; font-size: 11px; padding: 2px 8px; }
+
+  .club-side { display: flex; flex-direction: column; }
+  .side-card { padding: 16px; }
+}
