@@ -1,10 +1,14 @@
 import {
+  campusEvents,
   escapeHtml,
+  getCountdown,
   getEventById,
   getRegistrationState,
+  hasStarted,
   loadRegistrations,
   matchesSearch,
   saveRegistrations,
+  sortEvents,
   toggleRegistration
 } from './campus-data.js';
 import { clubInitials, getJoinedClubs, loadJoined } from './clubs-logic.js';
@@ -19,6 +23,38 @@ const searchableItems = [
 ];
 
 let registrations = loadRegistrations();
+
+const updateDashboardDate = () => {
+  const date = document.querySelector('.welcome .muted');
+  if (date) {
+    date.textContent = new Intl.DateTimeFormat('en-US', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date());
+  }
+
+  const nextEvent = sortEvents(campusEvents).find((event) => !hasStarted(event));
+  const countdownLabel = document.querySelector('.countdown-label');
+  const countdownValue = document.querySelector('.countdown-value');
+  if (!countdownLabel || !countdownValue) return;
+
+  if (!nextEvent) {
+    countdownLabel.textContent = 'Upcoming events';
+    countdownValue.textContent = 'Check back soon';
+    return;
+  }
+
+  const countdown = getCountdown(nextEvent);
+  if (countdown.startsWith('Starts in ')) {
+    countdownLabel.textContent = 'Starts in';
+    countdownValue.textContent = countdown.replace('Starts in ', '');
+  } else {
+    countdownLabel.textContent = 'Event status';
+    countdownValue.textContent = countdown;
+  }
+};
 
 const setEventRegistration = (eventId, registered) => {
   const action = eventActions.find(({ dataset }) => dataset.eventId === eventId);
@@ -62,6 +98,7 @@ const renderJoinedClubs = () => {
 
 initTheme();
 initMobileMenu();
+updateDashboardDate();
 renderJoinedClubs();
 
 // Registrations are shared with the Events page through localStorage.
